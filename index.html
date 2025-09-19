@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Benchers - Comprehensive Learning Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-bg: #f1faee;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            margin: 40px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .brand-section {
+            flex: 1;
+            background: linear-gradient(to right bottom, var(--primary), var(--secondary));
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-icon {
+            margin-right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .tagline {
+            font-size: 24px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            color: #fff200;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .sub-tagline {
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        .cbse-badge {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features {
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateX(10px);
+        }
+
+        .feature-icon {
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .login-section {
+            flex: 1;
+            background: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-header h2 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .login-header p {
+            color: var(--gray);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .user-type-selector {
+            display: flex;
+            margin-bottom: 25px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .user-type {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .user-type.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(67, 97, 238, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: var(--light);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .class-select {
+            display: none;
+        }
+
+        .class-select.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .error-message {
+            color: var(--danger);
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Main App Styles */
+        .app-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .app-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-header h1 {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .app-header i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 15px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .app-content {
+            display: flex;
+            min-height: 700px;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #f9f9f9;
+            padding: 20px 0;
+            border-right: 1px solid #eee;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            padding: 15px 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: #e3f2fd;
+            border-left: 4px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+
+        .module-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .module-header h2 {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .module-header h2 i {
+            margin-right: 10px;
+        }
+
+        /* Grid Layouts */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Card Components */
+        .stat-card, .subject-card, .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover, .subject-card:hover, .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e3f2fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin: 0 auto 15px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            text-align: center;
+        }
+
+        .subject-icon {
+            height: 120px;
+            background: linear-gradient(to right bottom, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            border-radius: 15px 15px 0 0;
+            margin: -20px -20px 20px -20px;
+        }
+
+        .subject-details h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .subject-details p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .chapters-count {
+            background: #e3f2fd;
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* Dashboard Sections */
+        .dashboard-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
+
+        .dashboard-section h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        .dashboard-section h3 i {
+            margin-right: 10px;
+        }
+
+        /* Charts Container */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .data-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-btn.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .action-btn.warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Content Areas */
+        .content-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+        }
+
+        .content-section h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .content-section h4 i {
+            margin-right: 8px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--primary);
+        }
+
+        /* Progress Bars */
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--success), var(--primary));
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* Badges */
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge.warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .badge.danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .badge.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+
+            .app-content {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+
+            .content-area {
+                order: 1;
+                max-height: none;
+            }
+
+            .stats-grid, .subjects-grid, .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Hide/Show Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .module-content {
+            display: none;
+        }
+
+        .module-content.active {
+            display: block;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div class="login-container" id="login-page">
+            <div class="brand-section">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    Digital Benchers
+                </div>
+                <div class="cbse-badge">CBSE Aligned Curriculum</div>
+                <p class="tagline">Comprehensive Learning Management System</p>
+                <p class="sub-tagline">
+                    Transforming education through AI-powered personalized learning experiences for every student, 
+                    aligned with CBSE standards. Complete school management system included.
+                </p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div>AI-powered adaptive learning paths</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div>Complete school management system</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>Comprehensive performance analytics</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div>Achievement certifications & rewards</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-section">
+                <div class="login-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access your comprehensive learning platform</p>
+                </div>
+
+                <div class="user-type-selector">
+                    <div class="user-type active" id="student-btn">Student</div>
+                    <div class="user-type" id="school-btn">School</div>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group class-select show" id="class-select">
+                        <label for="class">Select CBSE Class</label>
+                        <select id="class">
+                            <option value="">Choose your class</option>
+                            <option value="9">Class IX (CBSE)</option>
+                            <option value="10">Class X (CBSE Board)</option>
+                            <option value="11">Class XI (CBSE)</option>
+                            <option value="12">Class XII (CBSE Board)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn">Login to Digital Benchers</button>
+                    <p class="error-message" id="error-message">Invalid credentials! Please try again.</p>
+                </form>
+
+                <div style="margin-top: 20px; padding: 15px; background: #f0f8ff; border-radius: 10px; font-size: 14px">
+                    <strong>Test Credentials:</strong><br>
+                    <strong>Student:</strong> username: "student", password: "password"<br>
+                    <strong>School:</strong> username: "school", password: "admin123"
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Application -->
+        <div class="app-container" id="app-container">
+            <div class="app-header">
+                <h1><i class="fas fa-graduation-cap"></i> Digital Benchers</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="user-display">Loading...</span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+            </div>
+
+            <div class="app-content">
+                <!-- Sidebar Navigation -->
+                <div class="sidebar" id="sidebar">
+                    <!-- Navigation will be loaded dynamically based on user type -->
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="content-area" id="content-area">
+                    <!-- Content modules will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentUser = null;
+        let currentUserType = 'student';
+        let currentModule = 'home';
+        let studentsData = [];
+        let schoolsData = [];
+        let subjectsData = [];
+        let chaptersData = [];
+        let studentProgressData = [];
+        let assignmentsData = [];
+        let certificationsData = [];
+        let communicationsData = [];
+
+        // API Functions
+        async function loadTableData(tableName, params = {}) {
+            try {
+                const queryString = new URLSearchParams(params).toString();
+                const url = `tables/${tableName}${queryString ? '?' + queryString : ''}`;
+                const response = await fetch(url);
+                return await response.json();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                return { data: [], total: 0 };
+            }
+        }
+
+        async function createRecord(tableName, data) {
+            try {
+                const response = await fetch(`tables/${tableName}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                return await response.json();
+            } catch (error) {
+                console.error('Error creating record:', error);
+                throw error;
+            }
+        }
+
+        async function updateRecord(tableName, recordId, data) {
+            try {
+                const response = await fetch(`tables/${tableName}/${recordId}`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                return await response.json();
+            } catch (error) {
+                console.error('Error updating record:', error);
+                throw error;
+            }
+        }
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeEventListeners();
+            loadAllData();
+        });
+
+        function initializeEventListeners() {
+            // Login form submission
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+            
+            // User type selector
+            document.getElementById('student-btn').addEventListener('click', () => selectUserType('student'));
+            document.getElementById('school-btn').addEventListener('click', () => selectUserType('school'));
+            
+            // Logout button
+            document.getElementById('logout-btn').addEventListener('click', handleLogout);
+        }
+
+        async function loadAllData() {
+            try {
+                const [students, schools, subjects, chapters] = await Promise.all([
+                    loadTableData('students'),
+                    loadTableData('schools'),
+                    loadTableData('subjects'),
+                    loadTableData('chapters')
+                ]);
+                
+                studentsData = students.data || [];
+                schoolsData = schools.data || [];
+                subjectsData = subjects.data || [];
+                chaptersData = chapters.data || [];
+                
+                console.log('All data loaded successfully');
+            } catch (error) {
+                console.error('Error loading initial data:', error);
+            }
+        }
+
+        function selectUserType(type) {
+            currentUserType = type;
+            
+            // Update UI
+            document.querySelectorAll('.user-type').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(type + '-btn').classList.add('active');
+            
+            // Show/hide class selector for students
+            const classSelect = document.getElementById('class-select');
+            if (type === 'student') {
+                classSelect.classList.add('show');
+                classSelect.classList.remove('hidden');
+            } else {
+                classSelect.classList.remove('show');
+                classSelect.classList.add('hidden');
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const classLevel = document.getElementById('class').value;
+            const errorMsg = document.getElementById('error-message');
+            
+            errorMsg.style.display = 'none';
+            
+            try {
+                if (currentUserType === 'student') {
+                    if (!classLevel) {
+                        errorMsg.textContent = 'Please select your class';
+                        errorMsg.style.display = 'block';
+                        return;
+                    }
+                    
+                    const student = studentsData.find(s => 
+                        s.username === username && s.password === password && s.class_level == classLevel
+                    );
+                    
+                    if (student) {
+                        currentUser = { ...student, userType: 'student' };
+                        await loadStudentApplication();
+                    } else {
+                        errorMsg.textContent = 'Invalid student credentials or class selection';
+                        errorMsg.style.display = 'block';
+                    }
+                } else {
+                    const school = schoolsData.find(s => 
+                        s.username === username && s.password === password
+                    );
+                    
+                    if (school) {
+                        currentUser = { ...school, userType: 'school' };
+                        await loadSchoolApplication();
+                    } else {
+                        errorMsg.textContent = 'Invalid school credentials';
+                        errorMsg.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorMsg.textContent = 'Login failed. Please try again.';
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        async function loadStudentApplication() {
+            // Hide login, show app
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('app-container').style.display = 'block';
+            
+            // Update user info
+            document.getElementById('user-display').textContent = 
+                `${currentUser.name}, Class ${currentUser.class_level} CBSE`;
+            
+            // Load student sidebar
+            loadStudentSidebar();
+            
+            // Load home module by default
+            await loadStudentModule('home');
+        }
+
+        async function loadSchoolApplication() {
+            // Hide login, show app
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('app-container').style.display = 'block';
+            
+            // Update user info
+            document.getElementById('user-display').textContent = 
+                `${currentUser.name} - School Admin`;
+            
+            // Load school sidebar
+            loadSchoolSidebar();
+            
+            // Load dashboard module by default
+            await loadSchoolModule('dashboard');
+        }
+
+        function loadStudentSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.innerHTML = `
+                <div class="nav-item active" data-module="home">
+                    <i class="fas fa-home"></i> Home Dashboard
+                </div>
+                <div class="nav-item" data-module="learning">
+                    <i class="fas fa-book-open"></i> Learning Center
+                </div>
+                <div class="nav-item" data-module="assignments">
+                    <i class="fas fa-tasks"></i> My Assignments
+                </div>
+                <div class="nav-item" data-module="progress">
+                    <i class="fas fa-chart-line"></i> My Progress
+                </div>
+                <div class="nav-item" data-module="diagnosis">
+                    <i class="fas fa-stethoscope"></i> Diagnosis & Remedial
+                </div>
+                <div class="nav-item" data-module="certifications">
+                    <i class="fas fa-certificate"></i> My Certifications
+                </div>
+                <div class="nav-item" data-module="communication">
+                    <i class="fas fa-envelope"></i> Messages
+                </div>
+                <div class="nav-item" data-module="practice">
+                    <i class="fas fa-dumbbell"></i> Practice Tests
+                </div>
+            `;
+            
+            // Add click listeners
+            sidebar.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const module = this.getAttribute('data-module');
+                    switchStudentModule(module);
+                });
+            });
+        }
+
+        function loadSchoolSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.innerHTML = `
+                <div class="nav-item active" data-module="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> School Dashboard
+                </div>
+                <div class="nav-item" data-module="students">
+                    <i class="fas fa-users"></i> Student Management
+                </div>
+                <div class="nav-item" data-module="performance">
+                    <i class="fas fa-chart-bar"></i> Performance Analytics
+                </div>
+                <div class="nav-item" data-module="assignments">
+                    <i class="fas fa-clipboard-list"></i> Assignment Center
+                </div>
+                <div class="nav-item" data-module="communication">
+                    <i class="fas fa-bullhorn"></i> Communication Hub
+                </div>
+                <div class="nav-item" data-module="certifications">
+                    <i class="fas fa-award"></i> Certifications
+                </div>
+                <div class="nav-item" data-module="classes">
+                    <i class="fas fa-chalkboard"></i> Class Management
+                </div>
+                <div class="nav-item" data-module="reports">
+                    <i class="fas fa-file-alt"></i> Reports & Insights
+                </div>
+            `;
+            
+            // Add click listeners
+            sidebar.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const module = this.getAttribute('data-module');
+                    switchSchoolModule(module);
+                });
+            });
+        }
+
+        function switchStudentModule(module) {
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelector(`[data-module="${module}"]`).classList.add('active');
+            
+            currentModule = module;
+            loadStudentModule(module);
+        }
+
+        function switchSchoolModule(module) {
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelector(`[data-module="${module}"]`).classList.add('active');
+            
+            currentModule = module;
+            loadSchoolModule(module);
+        }
+
+        async function loadStudentModule(module) {
+            const contentArea = document.getElementById('content-area');
+            
+            switch(module) {
+                case 'home':
+                    contentArea.innerHTML = getStudentHomeContent();
+                    break;
+                case 'learning':
+                    contentArea.innerHTML = getStudentLearningContent();
+                    initializeLearningModule();
+                    break;
+                case 'assignments':
+                    contentArea.innerHTML = getStudentAssignmentsContent();
+                    break;
+                case 'progress':
+                    contentArea.innerHTML = getStudentProgressContent();
+                    initializeProgressCharts();
+                    break;
+                case 'diagnosis':
+                    contentArea.innerHTML = getStudentDiagnosisContent();
+                    break;
+                case 'certifications':
+                    contentArea.innerHTML = getStudentCertificationsContent();
+                    break;
+                case 'communication':
+                    contentArea.innerHTML = getStudentCommunicationContent();
+                    break;
+                case 'practice':
+                    contentArea.innerHTML = getStudentPracticeContent();
+                    break;
+                default:
+                    contentArea.innerHTML = getStudentHomeContent();
+            }
+        }
+
+        async function loadSchoolModule(module) {
+            const contentArea = document.getElementById('content-area');
+            
+            switch(module) {
+                case 'dashboard':
+                    contentArea.innerHTML = getSchoolDashboardContent();
+                    initializeSchoolCharts();
+                    break;
+                case 'students':
+                    contentArea.innerHTML = getSchoolStudentsContent();
+                    loadStudentsTable();
+                    break;
+                case 'performance':
+                    contentArea.innerHTML = getSchoolPerformanceContent();
+                    initializePerformanceCharts();
+                    break;
+                case 'assignments':
+                    contentArea.innerHTML = getSchoolAssignmentsContent();
+                    initializeAssignmentModule();
+                    break;
+                case 'communication':
+                    contentArea.innerHTML = getSchoolCommunicationContent();
+                    initializeCommunicationModule();
+                    break;
+                case 'certifications':
+                    contentArea.innerHTML = getSchoolCertificationsContent();
+                    break;
+                case 'classes':
+                    contentArea.innerHTML = getSchoolClassesContent();
+                    break;
+                case 'reports':
+                    contentArea.innerHTML = getSchoolReportsContent();
+                    break;
+                default:
+                    contentArea.innerHTML = getSchoolDashboardContent();
+            }
+        }
+
+        // Student Content Functions
+        function getStudentHomeContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-home"></i> Welcome Back, ${currentUser.name}!</h2>
+                    <p>Your personalized CBSE Class ${currentUser.class_level} learning dashboard</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value">6h 45m</div>
+                        <div class="stat-label">Today's Study Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Certifications Earned</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-target"></i>
+                        </div>
+                        <div class="stat-value">89%</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-value">15</div>
+                        <div class="stat-label">Day Learning Streak</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-bell"></i> Recent Assignments</h3>
+                    <div class="content-section">
+                        <div class="action-buttons">
+                            <button class="action-btn primary">View All Assignments</button>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Assignment</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mathematics</td>
+                                    <td>Quadratic Equations Practice</td>
+                                    <td>2024-01-25</td>
+                                    <td><span class="badge warning">Pending</span></td>
+                                    <td><button class="action-btn primary">Start</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Science</td>
+                                    <td>Chemical Bonding Notes</td>
+                                    <td>2024-01-23</td>
+                                    <td><span class="badge success">Completed</span></td>
+                                    <td><button class="action-btn success">View</button></td>
+                                </tr>
+                                <tr>
+                                    <td>English</td>
+                                    <td>Grammar Exercise Set 3</td>
+                                    <td>2024-01-26</td>
+                                    <td><span class="badge warning">Pending</span></td>
+                                    <td><button class="action-btn primary">Start</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-chart-line"></i> Subject Performance Overview</h3>
+                    <div class="subjects-grid">
+                        ${subjectsData.filter(s => s.class_level == currentUser.class_level).map(subject => `
+                            <div class="subject-card">
+                                <div class="subject-icon">
+                                    <i class="${subject.icon}"></i>
+                                </div>
+                                <div class="subject-details">
+                                    <h3>${subject.name}</h3>
+                                    <p>${subject.description}</p>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${Math.floor(Math.random() * 40) + 60}%"></div>
+                                    </div>
+                                    <div class="chapters-count">${subject.total_chapters} Chapters</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStudentLearningContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-book-open"></i> CBSE Class ${currentUser.class_level} Learning Center</h2>
+                    <p>Comprehensive curriculum aligned with CBSE standards</p>
+                </div>
+
+                <div class="content-section">
+                    <h4><i class="fas fa-chalkboard-teacher"></i> Teacher Assigned Content</h4>
+                    <div class="cards-grid">
+                        <div class="info-card" onclick="showAssignedVideos()">
+                            <h5><i class="fas fa-video"></i> Assigned Videos</h5>
+                            <div class="stat-value">5</div>
+                            <p>New video lessons</p>
+                        </div>
+                        <div class="info-card" onclick="showAssignedNotes()">
+                            <h5><i class="fas fa-sticky-note"></i> Study Notes</h5>
+                            <div class="stat-value">8</div>
+                            <p>Chapter notes & summaries</p>
+                        </div>
+                        <div class="info-card" onclick="showAssignedTests()">
+                            <h5><i class="fas fa-clipboard-check"></i> Practice Tests</h5>
+                            <div class="stat-value">3</div>
+                            <p>Pending assessments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-graduation-cap"></i> CBSE Subjects</h3>
+                    <div class="subjects-grid">
+                        ${subjectsData.filter(s => s.class_level == currentUser.class_level).map(subject => `
+                            <div class="subject-card" onclick="openSubject('${subject.id}', '${subject.name}')">
+                                <div class="subject-icon" style="background: ${subject.color}">
+                                    <i class="${subject.icon}"></i>
+                                </div>
+                                <div class="subject-details">
+                                    <h3>${subject.name}</h3>
+                                    <p>${subject.description}</p>
+                                    <div class="chapters-count">${subject.total_chapters} Chapters</div>
+                                    <div class="badge primary">CBSE Aligned</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStudentProgressContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-chart-line"></i> My Learning Progress</h2>
+                    <p>Track your performance across all CBSE subjects</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-value">89%</div>
+                        <div class="stat-label">Overall Average</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Strong Topics</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Needs Improvement</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value">156h</div>
+                        <div class="stat-label">Total Study Time</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-chart-bar"></i> Subject-wise Performance</h3>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-timeline"></i> Progress Timeline</h3>
+                    <div class="chart-container">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStudentCertificationsContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-certificate"></i> My Certifications & Achievements</h2>
+                    <p>Recognition for your academic excellence in strong topics</p>
+                </div>
+
+                <div class="dashboard-section" style="background: linear-gradient(135deg, #ffd700, #ffed4e); color: #333;">
+                    <h3><i class="fas fa-trophy"></i> Achievement Summary</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card" style="background: rgba(255,255,255,0.9);">
+                            <div class="stat-icon" style="background: #ffd700; color: white;">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Gold Certifications</div>
+                        </div>
+                        <div class="stat-card" style="background: rgba(255,255,255,0.9);">
+                            <div class="stat-icon" style="background: #c0c0c0; color: white;">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Silver Certifications</div>
+                        </div>
+                        <div class="stat-card" style="background: rgba(255,255,255,0.9);">
+                            <div class="stat-icon" style="background: #cd7f32; color: white;">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Bronze Certifications</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-award"></i> Recent Certifications</h3>
+                    <div class="cards-grid">
+                        <div class="info-card" style="border: 2px solid #ffd700;">
+                            <h5><i class="fas fa-medal" style="color: #ffd700;"></i> Linear Equations Master</h5>
+                            <p><strong>Mathematics - Gold Level</strong></p>
+                            <p>Score: 95% | Date: Jan 20, 2024</p>
+                            <button class="action-btn primary">View Certificate</button>
+                        </div>
+                        <div class="info-card" style="border: 2px solid #c0c0c0;">
+                            <h5><i class="fas fa-medal" style="color: #c0c0c0;"></i> Photosynthesis Expert</h5>
+                            <p><strong>Science - Silver Level</strong></p>
+                            <p>Score: 87% | Date: Jan 18, 2024</p>
+                            <button class="action-btn primary">View Certificate</button>
+                        </div>
+                        <div class="info-card" style="border: 2px solid #cd7f32;">
+                            <h5><i class="fas fa-medal" style="color: #cd7f32;"></i> Grammar Basics</h5>
+                            <p><strong>English - Bronze Level</strong></p>
+                            <p>Score: 76% | Date: Jan 15, 2024</p>
+                            <button class="action-btn primary">View Certificate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-target"></i> Available Certifications</h3>
+                    <div class="content-section">
+                        <p>Complete practice tests in these topics to earn certifications:</p>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Topic</th>
+                                    <th>Required Score</th>
+                                    <th>Certification Level</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mathematics</td>
+                                    <td>Quadratic Equations</td>
+                                    <td>85%+</td>
+                                    <td><span class="badge" style="background: #ffd700; color: black;">Gold</span></td>
+                                    <td><button class="action-btn primary">Take Test</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Science</td>
+                                    <td>Chemical Bonding</td>
+                                    <td>80%+</td>
+                                    <td><span class="badge" style="background: #c0c0c0; color: black;">Silver</span></td>
+                                    <td><button class="action-btn primary">Take Test</button></td>
+                                </tr>
+                                <tr>
+                                    <td>English</td>
+                                    <td>Literature Analysis</td>
+                                    <td>75%+</td>
+                                    <td><span class="badge" style="background: #cd7f32; color: white;">Bronze</span></td>
+                                    <td><button class="action-btn primary">Take Test</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // School Content Functions
+        function getSchoolDashboardContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> School Management Dashboard</h2>
+                    <p>Comprehensive overview of ${currentUser.name} performance and analytics</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value">${currentUser.total_students}</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-value">18</div>
+                        <div class="stat-label">Active Teachers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-value">87.5%</div>
+                        <div class="stat-label">Average Performance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-value">94%</div>
+                        <div class="stat-label">Attendance Rate</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-chart-pie"></i> Performance Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="schoolPerformanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-trophy"></i> Top Performing Students</h3>
+                    <div class="content-section">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>Class</th>
+                                    <th>Average Score</th>
+                                    <th>Strong Subjects</th>
+                                    <th>Certifications</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><i class="fas fa-trophy" style="color: #ffd700;"></i> 1</td>
+                                    <td>Aarav Kumar</td>
+                                    <td>IX-A</td>
+                                    <td>94.5%</td>
+                                    <td>Mathematics, Science</td>
+                                    <td><span class="badge primary">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-trophy" style="color: #c0c0c0;"></i> 2</td>
+                                    <td>Diya Sharma</td>
+                                    <td>IX-B</td>
+                                    <td>92.8%</td>
+                                    <td>English, Social Science</td>
+                                    <td><span class="badge primary">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-trophy" style="color: #cd7f32;"></i> 3</td>
+                                    <td>Arjun Patel</td>
+                                    <td>IX-A</td>
+                                    <td>91.2%</td>
+                                    <td>Mathematics, Hindi</td>
+                                    <td><span class="badge primary">9</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Students Needing Attention</h3>
+                    <div class="cards-grid">
+                        <div class="info-card" style="border-left: 4px solid var(--warning);">
+                            <h5><i class="fas fa-user-clock"></i> Low Attendance</h5>
+                            <div class="stat-value">8</div>
+                            <p>Students with attendance < 75%</p>
+                            <button class="action-btn warning">View Details</button>
+                        </div>
+                        <div class="info-card" style="border-left: 4px solid var(--danger);">
+                            <h5><i class="fas fa-chart-line-down"></i> Weak Performance</h5>
+                            <div class="stat-value">12</div>
+                            <p>Students scoring < 60%</p>
+                            <button class="action-btn danger">Assign Remedial</button>
+                        </div>
+                        <div class="info-card" style="border-left: 4px solid var(--primary);">
+                            <h5><i class="fas fa-tasks"></i> Pending Assignments</h5>
+                            <div class="stat-value">23</div>
+                            <p>Students with overdue work</p>
+                            <button class="action-btn primary">Send Reminder</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getSchoolPerformanceContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-chart-bar"></i> Comprehensive Performance Analytics</h2>
+                    <p>Detailed insights into student performance across all dimensions</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary" onclick="switchPerformanceView('class')">Class-wise</button>
+                    <button class="action-btn primary" onclick="switchPerformanceView('subject')">Subject-wise</button>
+                    <button class="action-btn primary" onclick="switchPerformanceView('student')">Student-wise</button>
+                    <button class="action-btn primary" onclick="switchPerformanceView('topic')">Topic-wise</button>
+                </div>
+
+                <div id="performanceContent">
+                    <div class="dashboard-section">
+                        <h3><i class="fas fa-users"></i> Class-wise Performance</h3>
+                        <div class="chart-container">
+                            <canvas id="classPerformanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3><i class="fas fa-book"></i> Subject Performance Breakdown</h3>
+                        <div class="cards-grid">
+                            ${subjectsData.filter(s => s.class_level == 9).map(subject => `
+                                <div class="info-card">
+                                    <h5><i class="${subject.icon}"></i> ${subject.name}</h5>
+                                    <div class="stat-value">${(Math.random() * 20 + 75).toFixed(1)}%</div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${Math.floor(Math.random() * 40) + 60}%"></div>
+                                    </div>
+                                    <p>Strong: ${Math.floor(Math.random() * 15) + 10} topics</p>
+                                    <p>Weak: ${Math.floor(Math.random() * 5) + 1} topics</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3><i class="fas fa-chart-line"></i> Performance Trends</h3>
+                        <div class="chart-container">
+                            <canvas id="performanceTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getSchoolAssignmentsContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Assignment Management Center</h2>
+                    <p>Create and manage assignments for targeted student groups</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary" onclick="openAssignmentModal()">
+                        <i class="fas fa-plus"></i> Create New Assignment
+                    </button>
+                    <button class="action-btn success" onclick="viewAssignmentTemplates()">
+                        <i class="fas fa-template"></i> Assignment Templates
+                    </button>
+                    <button class="action-btn warning" onclick="bulkAssignment()">
+                        <i class="fas fa-users"></i> Bulk Assignment
+                    </button>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-tasks"></i> Active Assignments</h3>
+                    <div class="content-section">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Assignment</th>
+                                    <th>Subject</th>
+                                    <th>Target</th>
+                                    <th>Due Date</th>
+                                    <th>Completion</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Quadratic Equations Practice</td>
+                                    <td>Mathematics</td>
+                                    <td>Weak Students (12)</td>
+                                    <td>2024-01-25</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 67%"></div>
+                                        </div>
+                                        8/12 completed
+                                    </td>
+                                    <td>
+                                        <button class="action-btn primary">View</button>
+                                        <button class="action-btn warning">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Chemical Bonding Video Series</td>
+                                    <td>Science</td>
+                                    <td>All Class IX (245)</td>
+                                    <td>2024-01-28</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 45%"></div>
+                                        </div>
+                                        110/245 completed
+                                    </td>
+                                    <td>
+                                        <button class="action-btn primary">View</button>
+                                        <button class="action-btn warning">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Advanced Grammar Test</td>
+                                    <td>English</td>
+                                    <td>Strong Students (35)</td>
+                                    <td>2024-01-30</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 89%"></div>
+                                        </div>
+                                        31/35 completed
+                                    </td>
+                                    <td>
+                                        <button class="action-btn primary">View</button>
+                                        <button class="action-btn warning">Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-chart-pie"></i> Assignment Analytics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Total Assignments Created</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <div class="stat-value">23</div>
+                            <div class="stat-label">Active Assignments</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="stat-value">87%</div>
+                            <div class="stat-label">Average Completion Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-value">2.3</div>
+                            <div class="stat-label">Avg. Days to Complete</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment Creation Modal -->
+                <div id="assignmentModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeAssignmentModal()">&times;</span>
+                        <h3><i class="fas fa-plus-circle"></i> Create New Assignment</h3>
+                        <form id="assignmentForm">
+                            <div class="form-group">
+                                <label>Assignment Title</label>
+                                <input type="text" id="assignmentTitle" placeholder="Enter assignment title" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="assignmentDescription" rows="3" placeholder="Assignment description..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <select id="assignmentSubject" required>
+                                    <option value="">Select Subject</option>
+                                    ${subjectsData.map(subject => `
+                                        <option value="${subject.id}">${subject.name}</option>
+                                    `).join('')}
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Chapter/Topic</label>
+                                <select id="assignmentChapter" required>
+                                    <option value="">Select Chapter</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Target Students</label>
+                                <select id="assignmentTarget" required onchange="updateTargetOptions()">
+                                    <option value="">Select Target</option>
+                                    <option value="all_class">All Class Students</option>
+                                    <option value="weak_students">Weak Students (Score < 60%)</option>
+                                    <option value="strong_students">Strong Students (Score > 85%)</option>
+                                    <option value="specific_students">Specific Students</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Content Type</label>
+                                <select id="assignmentContentType" required>
+                                    <option value="">Select Content Type</option>
+                                    <option value="video">Video Lesson</option>
+                                    <option value="notes">Study Notes</option>
+                                    <option value="practice">Practice Questions</option>
+                                    <option value="test">Assessment Test</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Due Date</label>
+                                <input type="date" id="assignmentDueDate" required>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <button type="submit" class="action-btn primary">Create Assignment</button>
+                                <button type="button" class="action-btn" onclick="closeAssignmentModal()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getSchoolCommunicationContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-bullhorn"></i> Communication Hub</h2>
+                    <p>Send targeted messages to students, parents, and manage communications</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary" onclick="openCommunicationModal()">
+                        <i class="fas fa-plus"></i> New Message
+                    </button>
+                    <button class="action-btn success" onclick="viewMessageTemplates()">
+                        <i class="fas fa-template"></i> Message Templates
+                    </button>
+                    <button class="action-btn warning" onclick="scheduleMessage()">
+                        <i class="fas fa-clock"></i> Schedule Message
+                    </button>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-paper-plane"></i> Recent Messages</h3>
+                    <div class="content-section">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Message Title</th>
+                                    <th>Target Audience</th>
+                                    <th>Sent Date</th>
+                                    <th>Read Rate</th>
+                                    <th>Priority</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Upcoming Mathematics Test Reminder</td>
+                                    <td>Class IX - All Students</td>
+                                    <td>2024-01-22</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 92%"></div>
+                                        </div>
+                                        225/245 read
+                                    </td>
+                                    <td><span class="badge warning">Medium</span></td>
+                                    <td><button class="action-btn primary">View Details</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Excellent Performance Recognition</td>
+                                    <td>Strong Students (35)</td>
+                                    <td>2024-01-21</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 100%"></div>
+                                        </div>
+                                        35/35 read
+                                    </td>
+                                    <td><span class="badge success">High</span></td>
+                                    <td><button class="action-btn primary">View Details</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Additional Support Available</td>
+                                    <td>Weak Students (12)</td>
+                                    <td>2024-01-20</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 75%"></div>
+                                        </div>
+                                        9/12 read
+                                    </td>
+                                    <td><span class="badge danger">High</span></td>
+                                    <td><button class="action-btn primary">View Details</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-chart-bar"></i> Communication Analytics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="stat-value">89</div>
+                            <div class="stat-label">Messages Sent This Month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-value">94%</div>
+                            <div class="stat-label">Average Read Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-reply"></i>
+                            </div>
+                            <div class="stat-value">67%</div>
+                            <div class="stat-label">Response Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-value">238</div>
+                            <div class="stat-label">Active Recipients</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Communication Modal -->
+                <div id="communicationModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeCommunicationModal()">&times;</span>
+                        <h3><i class="fas fa-paper-plane"></i> Send New Message</h3>
+                        <form id="communicationForm">
+                            <div class="form-group">
+                                <label>Message Title</label>
+                                <input type="text" id="messageTitle" placeholder="Enter message title" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Target Audience</label>
+                                <select id="messageTarget" required onchange="updateMessageTargetOptions()">
+                                    <option value="">Select Target</option>
+                                    <option value="all_students">All Students</option>
+                                    <option value="class_wise">Class-wise</option>
+                                    <option value="weak_students">Weak Students (Score < 60%)</option>
+                                    <option value="strong_students">Strong Students (Score > 85%)</option>
+                                    <option value="specific_students">Specific Students</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" id="classSelectGroup" style="display: none;">
+                                <label>Select Class</label>
+                                <select id="messageClass">
+                                    <option value="9">Class IX</option>
+                                    <option value="10">Class X</option>
+                                    <option value="11">Class XI</option>
+                                    <option value="12">Class XII</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Priority</label>
+                                <select id="messagePriority" required>
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Message Content</label>
+                                <textarea id="messageContent" rows="6" placeholder="Enter your message..." required></textarea>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <button type="submit" class="action-btn primary">Send Message</button>
+                                <button type="button" class="action-btn warning">Save as Draft</button>
+                                <button type="button" class="action-btn" onclick="closeCommunicationModal()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Additional Functions
+        function openSubject(subjectId, subjectName) {
+            const contentArea = document.getElementById('content-area');
+            const subjectChapters = chaptersData.filter(c => c.subject_id == subjectId);
+            
+            contentArea.innerHTML = `
+                <div class="module-header">
+                    <h2><i class="fas fa-arrow-left" onclick="loadStudentModule('learning')" style="cursor: pointer; margin-right: 15px;"></i> ${subjectName} - CBSE Class ${currentUser.class_level}</h2>
+                    <p>Complete curriculum with interactive content and assessments</p>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-list"></i> Chapters</h3>
+                    <div class="cards-grid">
+                        ${subjectChapters.map(chapter => `
+                            <div class="info-card" onclick="openChapter('${chapter.id}', '${chapter.name}', '${subjectName}')">
+                                <h4>Chapter ${chapter.chapter_number}: ${chapter.name}</h4>
+                                <p>${chapter.description}</p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${Math.floor(Math.random() * 40) + 40}%"></div>
+                                </div>
+                                <div class="badge ${chapter.difficulty_level === 'easy' ? 'success' : chapter.difficulty_level === 'medium' ? 'warning' : 'danger'}">
+                                    ${chapter.difficulty_level.charAt(0).toUpperCase() + chapter.difficulty_level.slice(1)}
+                                </div>
+                                <div class="badge primary">${chapter.estimated_hours}h estimated</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openChapter(chapterId, chapterName, subjectName) {
+            const chapter = chaptersData.find(c => c.id == chapterId);
+            const contentArea = document.getElementById('content-area');
+            
+            contentArea.innerHTML = `
+                <div class="module-header">
+                    <h2>
+                        <i class="fas fa-arrow-left" onclick="history.back()" style="cursor: pointer; margin-right: 15px;"></i>
+                        ${chapterName}
+                    </h2>
+                    <p>${subjectName} - ${chapter.description}</p>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-play-circle"></i> Learning Content</h3>
+                    <div class="cards-grid">
+                        <div class="info-card" onclick="showContent('video', '${chapterName}')">
+                            <div class="stat-icon" style="background: #ff6b6b; color: white;">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h4>Video Lessons</h4>
+                            <p>Interactive video content with explanations</p>
+                            <div class="badge primary">5 videos</div>
+                        </div>
+                        <div class="info-card" onclick="showContent('notes', '${chapterName}')">
+                            <div class="stat-icon" style="background: #4ecdc4; color: white;">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <h4>Study Notes</h4>
+                            <p>Comprehensive chapter notes and summaries</p>
+                            <div class="badge success">Available</div>
+                        </div>
+                        <div class="info-card" onclick="showContent('practice', '${chapterName}')">
+                            <div class="stat-icon" style="background: #45b7d1; color: white;">
+                                <i class="fas fa-pencil-alt"></i>
+                            </div>
+                            <h4>Practice Questions</h4>
+                            <p>Solve practice problems to strengthen understanding</p>
+                            <div class="badge warning">25 questions</div>
+                        </div>
+                        <div class="info-card" onclick="showContent('test', '${chapterName}')">
+                            <div class="stat-icon" style="background: #f7b731; color: white;">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h4>Chapter Test</h4>
+                            <p>Assess your understanding with chapter test</p>
+                            <div class="badge primary">20 questions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-list-ul"></i> Topics Covered</h3>
+                    <div class="content-section">
+                        ${chapter.topics.map((topic, index) => `
+                            <div class="info-card" style="margin-bottom: 10px;">
+                                <h5>${index + 1}. ${topic}</h5>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${Math.floor(Math.random() * 60) + 30}%"></div>
+                                </div>
+                                <div class="badge ${Math.random() > 0.7 ? 'success' : Math.random() > 0.4 ? 'warning' : 'primary'}">
+                                    ${Math.random() > 0.7 ? 'Strong' : Math.random() > 0.4 ? 'Average' : 'Needs Practice'}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showContent(type, chapterName) {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'block';
+            
+            let content = '';
+            switch(type) {
+                case 'video':
+                    content = `
+                        <h3><i class="fas fa-video"></i> Video Lesson: ${chapterName}</h3>
+                        <div style="background: #000; height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; margin: 20px 0;">
+                            <div style="text-align: center;">
+                                <i class="fas fa-play-circle" style="font-size: 60px; margin-bottom: 15px;"></i>
+                                <p>Interactive Video Player</p>
+                                <p>${chapterName} - Complete Explanation</p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn primary">Play Video</button>
+                            <button class="action-btn">Add Notes</button>
+                            <button class="action-btn">Download</button>
+                        </div>
+                    `;
+                    break;
+                case 'notes':
+                    content = `
+                        <h3><i class="fas fa-sticky-note"></i> Study Notes: ${chapterName}</h3>
+                        <div class="content-section">
+                            <h4>Key Concepts:</h4>
+                            <ul style="margin: 15px 0;">
+                                <li>Fundamental principles and definitions</li>
+                                <li>Important formulas and equations</li>
+                                <li>Real-world applications and examples</li>
+                                <li>Common mistakes to avoid</li>
+                                <li>Memory techniques and shortcuts</li>
+                            </ul>
+                            <h4>Chapter Summary:</h4>
+                            <p style="margin: 15px 0;">This chapter covers the essential concepts that form the foundation for advanced topics. Understanding these fundamentals is crucial for success in CBSE examinations and competitive tests.</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn primary">Download PDF</button>
+                            <button class="action-btn success">Print Notes</button>
+                            <button class="action-btn">Highlight Text</button>
+                        </div>
+                    `;
+                    break;
+                case 'practice':
+                    content = `
+                        <h3><i class="fas fa-pencil-alt"></i> Practice Questions: ${chapterName}</h3>
+                        <div class="content-section">
+                            <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                                <h4>Question 1:</h4>
+                                <p>Solve the following problem step by step and explain your reasoning...</p>
+                                <div style="margin: 15px 0;">
+                                    <input type="text" placeholder="Your answer..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                                </div>
+                            </div>
+                            <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                                <h4>Question 2:</h4>
+                                <p>Multiple choice question with detailed explanations for each option...</p>
+                                <div style="margin: 15px 0;">
+                                    <label style="display: block; margin: 5px 0;"><input type="radio" name="q2" style="margin-right: 10px;"> Option A</label>
+                                    <label style="display: block; margin: 5px 0;"><input type="radio" name="q2" style="margin-right: 10px;"> Option B</label>
+                                    <label style="display: block; margin: 5px 0;"><input type="radio" name="q2" style="margin-right: 10px;"> Option C</label>
+                                    <label style="display: block; margin: 5px 0;"><input type="radio" name="q2" style="margin-right: 10px;"> Option D</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn primary">Submit Answers</button>
+                            <button class="action-btn success">Check Solutions</button>
+                            <button class="action-btn">Get Hints</button>
+                        </div>
+                    `;
+                    break;
+                case 'test':
+                    content = `
+                        <h3><i class="fas fa-clipboard-check"></i> Chapter Test: ${chapterName}</h3>
+                        <div class="content-section">
+                            <div style="text-align: center; padding: 20px;">
+                                <h4>Ready to test your knowledge?</h4>
+                                <p>This test contains 20 questions covering all topics in this chapter.</p>
+                                <div class="stats-grid" style="margin: 20px 0;">
+                                    <div class="stat-card">
+                                        <div class="stat-value">20</div>
+                                        <div class="stat-label">Questions</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">45</div>
+                                        <div class="stat-label">Minutes</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-value">80%</div>
+                                        <div class="stat-label">Pass Score</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn primary">Start Test</button>
+                            <button class="action-btn warning">Practice Mode</button>
+                            <button class="action-btn">View Previous Attempts</button>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    ${content}
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function initializeProgressCharts() {
+            // Subject Performance Chart
+            const ctx1 = document.getElementById('performanceChart');
+            if (ctx1) {
+                new Chart(ctx1, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Mathematics', 'Science', 'English', 'Social Science', 'Hindi'],
+                        datasets: [{
+                            label: 'Your Performance',
+                            data: [92, 87, 78, 85, 81],
+                            backgroundColor: 'rgba(67, 97, 238, 0.2)',
+                            borderColor: 'rgba(67, 97, 238, 1)',
+                            pointBackgroundColor: 'rgba(67, 97, 238, 1)'
+                        }, {
+                            label: 'Class Average',
+                            data: [78, 76, 82, 79, 77],
+                            backgroundColor: 'rgba(114, 9, 183, 0.2)',
+                            borderColor: 'rgba(114, 9, 183, 1)',
+                            pointBackgroundColor: 'rgba(114, 9, 183, 1)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+
+            // Progress Timeline Chart
+            const ctx2 = document.getElementById('progressChart');
+            if (ctx2) {
+                new Chart(ctx2, {
+                    type: 'line',
+                    data: {
+                        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                        datasets: [{
+                            label: 'Study Hours',
+                            data: [25, 32, 28, 35, 42, 38],
+                            borderColor: 'rgba(67, 97, 238, 1)',
+                            backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                            tension: 0.4
+                        }, {
+                            label: 'Test Scores',
+                            data: [78, 82, 85, 88, 89, 92],
+                            borderColor: 'rgba(76, 201, 240, 1)',
+                            backgroundColor: 'rgba(76, 201, 240, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        }
+
+        function initializeSchoolCharts() {
+            const ctx = document.getElementById('schoolPerformanceChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Excellent (90%+)', 'Good (75-89%)', 'Average (60-74%)', 'Needs Improvement (<60%)'],
+                        datasets: [{
+                            data: [45, 128, 52, 20],
+                            backgroundColor: [
+                                '#4cc9f0',
+                                '#4361ee', 
+                                '#f9c74f',
+                                '#f94144'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        }
+
+        function initializePerformanceCharts() {
+            const ctx1 = document.getElementById('classPerformanceChart');
+            if (ctx1) {
+                new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels: ['IX-A', 'IX-B', 'IX-C', 'IX-D', 'IX-E'],
+                        datasets: [{
+                            label: 'Average Score',
+                            data: [87.5, 84.2, 89.1, 86.7, 88.3],
+                            backgroundColor: 'rgba(67, 97, 238, 0.7)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                min: 75,
+                                max: 95
+                            }
+                        }
+                    }
+                });
+            }
+
+            const ctx2 = document.getElementById('performanceTrendChart');
+            if (ctx2) {
+                new Chart(ctx2, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Mathematics',
+                            data: [78, 82, 85, 88, 89, 92],
+                            borderColor: '#4361ee',
+                            tension: 0.4
+                        }, {
+                            label: 'Science', 
+                            data: [75, 78, 82, 84, 87, 89],
+                            borderColor: '#7209b7',
+                            tension: 0.4
+                        }, {
+                            label: 'English',
+                            data: [82, 84, 83, 86, 88, 90],
+                            borderColor: '#f72585',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        }
+
+        // Modal Functions
+        function openAssignmentModal() {
+            document.getElementById('assignmentModal').style.display = 'block';
+        }
+
+        function closeAssignmentModal() {
+            document.getElementById('assignmentModal').style.display = 'none';
+        }
+
+        function openCommunicationModal() {
+            document.getElementById('communicationModal').style.display = 'block';
+        }
+
+        function closeCommunicationModal() {
+            document.getElementById('communicationModal').style.display = 'none';
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('app-container').style.display = 'none';
+            document.getElementById('login-page').style.display = 'flex';
+            
+            // Reset form
+            document.getElementById('login-form').reset();
+            document.getElementById('error-message').style.display = 'none';
+        }
+
+        // Utility functions for demonstration
+        function showAssignedVideos() {
+            alert('Feature: View assigned videos - This would show all teacher-assigned video content');
+        }
+
+        function showAssignedNotes() {
+            alert('Feature: View assigned notes - This would show all teacher-assigned study materials');
+        }
+
+        function showAssignedTests() {
+            alert('Feature: View assigned tests - This would show pending assessments');
+        }
+
+        function initializeLearningModule() {
+            console.log('Learning module initialized with interactive features');
+        }
+
+        function initializeAssignmentModule() {
+            console.log('Assignment module initialized with creation tools');
+        }
+
+        function initializeCommunicationModule() {
+            console.log('Communication module initialized with messaging features');
+        }
+
+        // Additional helper functions
+        function loadStudentsTable() {
+            console.log('Loading students table with comprehensive data');
+        }
+
+        function switchPerformanceView(view) {
+            console.log('Switching performance view to:', view);
+        }
+
+        function updateTargetOptions() {
+            const target = document.getElementById('assignmentTarget').value;
+            console.log('Updating target options for:', target);
+        }
+
+        function updateMessageTargetOptions() {
+            const target = document.getElementById('messageTarget').value;
+            const classGroup = document.getElementById('classSelectGroup');
+            if (target === 'class_wise') {
+                classGroup.style.display = 'block';
+            } else {
+                classGroup.style.display = 'none';
+            }
+        }
+
+        // Additional content functions for remaining modules
+        function getStudentAssignmentsContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-tasks"></i> My Assignments</h2>
+                    <p>Track and complete your teacher-assigned work</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">Pending Assignments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value">23</div>
+                        <div class="stat-label">Completed This Month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-value">89%</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Perfect Scores</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-clock"></i> Due Soon</h3>
+                    <div class="content-section">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Assignment</th>
+                                    <th>Subject</th>
+                                    <th>Type</th>
+                                    <th>Due Date</th>
+                                    <th>Priority</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Quadratic Equations Practice Set</td>
+                                    <td>Mathematics</td>
+                                    <td><span class="badge primary">Practice</span></td>
+                                    <td>Tomorrow</td>
+                                    <td><span class="badge danger">High</span></td>
+                                    <td><button class="action-btn primary">Start Now</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Chemical Bonding Video Review</td>
+                                    <td>Science</td>
+                                    <td><span class="badge success">Video</span></td>
+                                    <td>Jan 25</td>
+                                    <td><span class="badge warning">Medium</span></td>
+                                    <td><button class="action-btn primary">Watch</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Grammar Exercise - Tenses</td>
+                                    <td>English</td>
+                                    <td><span class="badge primary">Practice</span></td>
+                                    <td>Jan 26</td>
+                                    <td><span class="badge warning">Medium</span></td>
+                                    <td><button class="action-btn primary">Begin</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStudentDiagnosisContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-stethoscope"></i> Learning Diagnosis & Remedial Support</h2>
+                    <p>Identify weak areas and get targeted practice to improve</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="info-card" style="border-left: 4px solid var(--danger);">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Weak Topics</h4>
+                        <div class="stat-value">5</div>
+                        <p>Topics needing immediate attention</p>
+                        <div class="action-buttons">
+                            <button class="action-btn danger">Start Practice</button>
+                        </div>
+                    </div>
+                    <div class="info-card" style="border-left: 4px solid var(--success);">
+                        <h4><i class="fas fa-check-circle"></i> Strong Topics</h4>
+                        <div class="stat-value">24</div>
+                        <p>Topics where you excel</p>
+                        <div class="action-buttons">
+                            <button class="action-btn success">Earn Certificates</button>
+                        </div>
+                    </div>
+                    <div class="info-card" style="border-left: 4px solid var(--warning);">
+                        <h4><i class="fas fa-chart-line"></i> Improving Topics</h4>
+                        <div class="stat-value">8</div>
+                        <p>Topics showing progress</p>
+                        <div class="action-buttons">
+                            <button class="action-btn warning">Continue Practice</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-target"></i> Recommended Practice</h3>
+                    <div class="subjects-grid">
+                        <div class="subject-card">
+                            <div class="subject-icon" style="background: var(--danger);">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="subject-details">
+                                <h3>Quadratic Equations</h3>
+                                <p>Mathematics - Needs urgent attention</p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 35%; background: var(--danger);"></div>
+                                </div>
+                                <div class="action-buttons">
+                                    <button class="action-btn danger">Remedial Practice</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="subject-card">
+                            <div class="subject-icon" style="background: var(--warning);">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <div class="subject-details">
+                                <h3>Chemical Bonding</h3>
+                                <p>Science - Moderate improvement needed</p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%; background: var(--warning);"></div>
+                                </div>
+                                <div class="action-buttons">
+                                    <button class="action-btn warning">Practice More</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStudentCommunicationContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-envelope"></i> Messages & Communications</h2>
+                    <p>Stay updated with important announcements and messages</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Unread Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Important Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Announcements</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Achievement Notifications</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-paper-plane"></i> Recent Messages</h3>
+                    <div class="content-section">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>From</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mathematics Teacher</td>
+                                    <td>Upcoming Test Reminder</td>
+                                    <td>Today</td>
+                                    <td><span class="badge danger">High</span></td>
+                                    <td><span class="badge warning">Unread</span></td>
+                                    <td><button class="action-btn primary">Read</button></td>
+                                </tr>
+                                <tr>
+                                    <td>School Admin</td>
+                                    <td>Congratulations on Achievement!</td>
+                                    <td>Yesterday</td>
+                                    <td><span class="badge success">Medium</span></td>
+                                    <td><span class="badge primary">Read</span></td>
+                                    <td><button class="action-btn primary">View</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getStudentPracticeContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-dumbbell"></i> Practice Tests & Assessments</h2>
+                    <p>Strengthen your knowledge with comprehensive practice tests</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">Tests Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-value">89%</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-value">23</div>
+                        <div class="stat-label">Perfect Scores</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value">45h</div>
+                        <div class="stat-label">Total Practice Time</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-play"></i> Available Practice Tests</h3>
+                    <div class="subjects-grid">
+                        ${subjectsData.filter(s => s.class_level == currentUser.class_level).map(subject => `
+                            <div class="subject-card">
+                                <div class="subject-icon" style="background: ${subject.color}">
+                                    <i class="${subject.icon}"></i>
+                                </div>
+                                <div class="subject-details">
+                                    <h3>${subject.name} Practice</h3>
+                                    <p>Chapter-wise and comprehensive tests</p>
+                                    <div class="badge primary">15 Tests Available</div>
+                                    <div class="action-buttons" style="margin-top: 15px;">
+                                        <button class="action-btn primary">Start Practice</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Additional school content functions
+        function getSchoolStudentsContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-users"></i> Student Management</h2>
+                    <p>Comprehensive student information and performance tracking</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary">Add New Student</button>
+                    <button class="action-btn success">Import Students</button>
+                    <button class="action-btn warning">Generate Reports</button>
+                    <button class="action-btn">Export Data</button>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-table"></i> Student Directory</h3>
+                    <div class="content-section">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Roll No.</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Performance</th>
+                                    <th>Attendance</th>
+                                    <th>Parent Contact</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${studentsData.map((student, index) => `
+                                    <tr>
+                                        <td>${1001 + index}</td>
+                                        <td>${student.name}</td>
+                                        <td>IX-${String.fromCharCode(65 + (index % 5))}</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: ${Math.floor(Math.random() * 30) + 70}%"></div>
+                                            </div>
+                                        </td>
+                                        <td>${Math.floor(Math.random() * 20) + 80}%</td>
+                                        <td>${student.parent_phone}</td>
+                                        <td>
+                                            <button class="action-btn primary">View</button>
+                                            <button class="action-btn warning">Edit</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getSchoolClassesContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-chalkboard"></i> Class Management</h2>
+                    <p>Manage classes, sections, and class-specific analytics</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <h4>Class IX-A</h4>
+                        <div class="stat-value">48</div>
+                        <p>Students enrolled</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 87%"></div>
+                        </div>
+                        <p>Average: 87.5%</p>
+                        <button class="action-btn primary">Manage Class</button>
+                    </div>
+                    <div class="info-card">
+                        <h4>Class IX-B</h4>
+                        <div class="stat-value">45</div>
+                        <p>Students enrolled</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 84%"></div>
+                        </div>
+                        <p>Average: 84.2%</p>
+                        <button class="action-btn primary">Manage Class</button>
+                    </div>
+                    <div class="info-card">
+                        <h4>Class IX-C</h4>
+                        <div class="stat-value">50</div>
+                        <p>Students enrolled</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 89%"></div>
+                        </div>
+                        <p>Average: 89.1%</p>
+                        <button class="action-btn primary">Manage Class</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getSchoolReportsContent() {
+            return `
+                <div class="module-header">
+                    <h2><i class="fas fa-file-alt"></i> Reports & Insights</h2>
+                    <p>Comprehensive analytics and detailed reporting</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary">Generate Performance Report</button>
+                    <button class="action-btn success">Attendance Report</button>
+                    <button class="action-btn warning">Progress Tracking</button>
+                    <button class="action-btn">Custom Report Builder</button>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-chart-bar"></i> Performance Analytics</h3>
+                    <div class="chart-container">
+                        <canvas id="reportsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <h4><i class="fas fa-graduation-cap"></i> Academic Performance</h4>
+                        <p>Comprehensive analysis of student academic achievements</p>
+                        <button class="action-btn primary">View Details</button>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-calendar-check"></i> Attendance Analysis</h4>
+                        <p>Detailed attendance patterns and trends</p>
+                        <button class="action-btn success">Generate Report</button>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-trophy"></i> Achievement Tracking</h4>
+                        <p>Student certifications and milestone tracking</p>
+                        <button class="action-btn warning">Export Data</button>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Benchers - Personalized Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary: #4361ee;
+        --primary-dark: #3a56d4;
+        --secondary: #7209b7;
+        --accent: #f72585;
+        --success: #4cc9f0;
+        --warning: #f9c74f;
+        --danger: #f94144;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --gray: #6c757d;
+        --light-bg: #f1faee;
+        --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        --hover-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        --gold: #ffd700;
+        --silver: #c0c0c0;
+        --bronze: #cd7f32;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--light-bg) 0%, #e0f2fe 100%);
+        min-height: 100vh;
+        padding: 20px;
+        color: var(--dark);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Login Page */
+      .login-container {
+        display: flex;
+        width: 100%;
+        max-width: 1000px;
+        min-height: 600px;
+        margin: 40px auto;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      .brand-section {
+        flex: 1;
+        background: linear-gradient(to right bottom, var(--primary), var(--secondary));
+        color: white;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .brand-section::before {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .brand-section::after {
+        content: '';
+        position: absolute;
+        bottom: -80px;
+        left: -80px;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .logo {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .logo-icon {
+        margin-right: 15px;
+        background: rgba(255, 255, 255, 0.2);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s;
+      }
+
+      .logo:hover .logo-icon {
+        transform: rotate(15deg);
+      }
+
+      .tagline {
+        font-size: 24px;
+        margin-bottom: 15px;
+        line-height: 1.4;
+        position: relative;
+        z-index: 1;
+        font-weight: 600;
+        color: #fff200;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .sub-tagline {
+        font-size: 16px;
+        margin-bottom: 30px;
+        line-height: 1.5;
+        position: relative;
+        z-index: 1;
+        opacity: 0.9;
+      }
+
+      .cbse-badge {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        display: inline-block;
+        position: relative;
+        z-index: 1;
+      }
+
+      .features {
+        margin-top: 30px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .feature {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        transition: transform 0.3s;
+      }
+
+      .feature:hover {
+        transform: translateX(10px);
+      }
+
+      .feature-icon {
+        background: rgba(255, 255, 255, 0.2);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        transition: background 0.3s;
+      }
+
+      .feature:hover .feature-icon {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .login-section {
+        flex: 1;
+        background: white;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .login-header h2 {
+        color: var(--primary);
+        font-size: 28px;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .login-header p {
+        color: var(--gray);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--dark);
+      }
+
+      select,
+      input {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s;
+        background: var(--light);
+      }
+
+      select:focus,
+      input:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+      }
+
+      .btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.5);
+        opacity: 0;
+        border-radius: 100%;
+        transform: scale(1, 1) translate(-50%);
+        transform-origin: 50% 50%;
+      }
+
+      .btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+      }
+
+      .btn:hover::after {
+        animation: ripple 1s ease-out;
+      }
+
+      .user-type-selector {
+        display: flex;
+        margin-bottom: 25px;
+        background: #f5f5f5;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .user-type {
+        flex: 1;
+        text-align: center;
+        padding: 15px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .user-type.active {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 2px 8px rgba(67, 97, 238, 0.3);
+      }
+
+      .class-select {
+        display: none;
+      }
+
+      .class-select.show {
+        display: block;
+        animation: fadeIn 0.5s;
+      }
+
+      .error-message {
+        color: var(--danger);
+        text-align: center;
+        margin-top: 10px;
+        display: none;
+      }
+
+      /* Main App */
+      .app-container {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        display: none;
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      .app-header {
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        color: white;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .app-header h1 {
+        display: flex;
+        align-items: center;
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .app-header i {
+        margin-right: 10px;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10px;
+        transition: transform 0.3s;
+      }
+
+      .user-avatar:hover {
+        transform: scale(1.1);
+      }
+
+      .logout-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-left: 15px;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .logout-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .app-content {
+        display: flex;
+        min-height: 600px;
+      }
+
+      .sidebar {
+        width: 250px;
+        background: #f9f9f9;
+        padding: 20px 0;
+        border-right: 1px solid #eee;
+      }
+
+      .nav-item {
+        padding: 15px 25px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .nav-item i {
+        margin-right: 10px;
+        width: 20px;
+        text-align: center;
+        transition: transform 0.3s;
+      }
+
+      .nav-item:hover,
+      .nav-item.active {
+        background: #e3f2fd;
+        border-left: 4px solid var(--primary);
+      }
+
+      .nav-item:hover i {
+        transform: scale(1.2);
+      }
+
+      .nav-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.5s;
+      }
+
+      .nav-item:hover::before {
+        left: 100%;
+      }
+
+      .content-area {
+        flex: 1;
+        padding: 30px;
+        overflow-y: auto;
+        max-height: 600px;
+      }
+
+      .module-header {
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #eee;
+      }
+
+      .module-header h2 {
+        color: var(--primary);
+        font-size: 24px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+      }
+
+      .module-header h2 i {
+        margin-right: 10px;
+        color: var(--secondary);
+      }
+
+      /* Certification System */
+      .certification-banner {
+        background: linear-gradient(135deg, var(--gold), #ffed4e);
+        color: #333;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      .certification-banner h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .certification-banner i {
+        margin-right: 10px;
+        font-size: 28px;
+      }
+
+      .certification-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .certification-card {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: var(--card-shadow);
+        text-align: center;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+      }
+
+      .certification-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--hover-shadow);
+      }
+
+      .certification-card.gold {
+        border-color: var(--gold);
+        background: linear-gradient(135deg, #fff9c4, #ffffff);
+      }
+
+      .certification-card.silver {
+        border-color: var(--silver);
+        background: linear-gradient(135deg, #f5f5f5, #ffffff);
+      }
+
+      .certification-card.bronze {
+        border-color: var(--bronze);
+        background: linear-gradient(135deg, #fff0e6, #ffffff);
+      }
+
+      .cert-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+
+      .cert-icon.gold {
+        color: var(--gold);
+      }
+      .cert-icon.silver {
+        color: var(--silver);
+      }
+      .cert-icon.bronze {
+        color: var(--bronze);
+      }
+
+      /* Enhanced Learning Module */
+      .subjects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .subject-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .subject-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--hover-shadow);
+      }
+
+      .subject-icon {
+        height: 120px;
+        background: linear-gradient(to right bottom, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cbse-tag {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--primary);
+        padding: 5px 10px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .subject-details {
+        padding: 20px;
+      }
+
+      .subject-details h3 {
+        margin-bottom: 10px;
+        color: var(--dark);
+        font-weight: 600;
+      }
+
+      .subject-details p {
+        color: var(--gray);
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .chapters-count {
+        background: #e3f2fd;
+        color: var(--primary);
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+      }
+
+      /* Teacher Assigned Section */
+      .teacher-section {
+        background: #f0f8ff;
+        border-left: 4px solid var(--primary);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+      }
+
+      .teacher-section h4 {
+        color: var(--primary);
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .teacher-section h4 i {
+        margin-right: 10px;
+      }
+
+      .assigned-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .assigned-item {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: all 0.3s;
+        text-align: center;
+      }
+
+      .assigned-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      .assigned-item i {
+        font-size: 24px;
+        color: var(--primary);
+        margin-bottom: 10px;
+      }
+
+      .topic-list {
+        display: none;
+        animation: fadeIn 0.5s;
+      }
+
+      .topic-item {
+        background: white;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s;
+      }
+
+      .topic-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .topic-status {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ddd;
+        transition: all 0.3s;
+      }
+
+      .topic-status.strong {
+        background: var(--success);
+        box-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+      }
+
+      .topic-status.weak {
+        background: var(--danger);
+        box-shadow: 0 0 10px rgba(249, 65, 68, 0.3);
+      }
+
+      .topic-content {
+        display: none;
+        animation: fadeIn 0.5s;
+      }
+
+      .video-container {
+        margin-bottom: 30px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+      }
+
+      .video-placeholder {
+        height: 300px;
+        background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .notes-container {
+        background: var(--light);
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: var(--card-shadow);
+      }
+
+      .practice-container {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: var(--card-shadow);
+      }
+
+      .question-item {
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .options-list {
+        margin-top: 10px;
+      }
+
+      .option {
+        display: block;
+        margin-bottom: 10px;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .option:hover {
+        background: #f0f8ff;
+        border-color: var(--primary);
+      }
+
+      .submit-btn {
+        margin-top: 20px;
+      }
+
+      .result-container {
+        display: none;
+        background: #e8f5e9;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        text-align: center;
+        animation: fadeIn 0.5s;
+      }
+
+      .result-container.weak {
+        background: #ffebee;
+      }
+
+      /* Enhanced Diagnosis Module */
+      .diagnosis-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .diagnosis-card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s;
+      }
+
+      .diagnosis-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--hover-shadow);
+      }
+
+      .diagnosis-card h3 {
+        margin-bottom: 15px;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+      }
+
+      .diagnosis-card h3 i {
+        margin-right: 10px;
+      }
+
+      .topic-list-compact {
+        max-height: 300px;
+        overflow-y: auto;
+      }
+
+      .topic-item-compact {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s;
+      }
+
+      .topic-item-compact:hover {
+        background: #f9f9f9;
+      }
+
+      /* Enhanced Dashboard Module */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: var(--card-shadow);
+        text-align: center;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--hover-shadow);
+      }
+
+      .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+      }
+
+      .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #e3f2fd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--primary);
+        margin: 0 auto 15px;
+        transition: all 0.3s;
+      }
+
+      .stat-card:hover .stat-icon {
+        transform: scale(1.1);
+        background: linear-gradient(to right bottom, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 5px;
+      }
+
+      .stat-label {
+        color: var(--gray);
+      }
+
+      .dashboard-section {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: var(--card-shadow);
+        margin-bottom: 30px;
+        transition: all 0.3s;
+      }
+
+      .dashboard-section:hover {
+        box-shadow: var(--hover-shadow);
+      }
+
+      .dashboard-section h3 {
+        margin-bottom: 20px;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+      }
+
+      .dashboard-section h3 i {
+        margin-right: 10px;
+      }
+
+      .progress-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 15px;
+      }
+
+      .progress-item {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 10px;
+        transition: all 0.3s;
+      }
+
+      .progress-item:hover {
+        background: #f0f5ff;
+      }
+
+      .progress-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .progress-bar {
+        height: 8px;
+        background: #e0e0e0;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(to right, var(--success), #38b6ff);
+        border-radius: 4px;
+        transition: width 1s ease-in-out;
+      }
+
+      .performance-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .metric-card {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.3s;
+      }
+
+      .metric-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      .metric-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 5px;
+      }
+
+      .metric-label {
+        color: var(--gray);
+        font-size: 14px;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes ripple {
+        0% {
+          transform: scale(0, 0);
+          opacity: 1;
+        }
+        20% {
+          transform: scale(50, 50);
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: scale(100, 100);
+        }
+      }
+
+      @keyframes glow {
+        from {
+          box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        }
+        to {
+          box-shadow: 0 8px 35px rgba(255, 215, 0, 0.5);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .login-container {
+          flex-direction: column;
+          max-width: 500px;
+        }
+
+        .app-content {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          order: 2;
+        }
+
+        .content-area {
+          order: 1;
+        }
+
+        .subjects-grid,
+        .diagnosis-cards,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Open%20Sans:wght@400&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto%20Sans%20JP:wght@400&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;display=swap" rel="stylesheet"></head>
+  <body style="">
+    <div class="container">
+      <!-- Login Page -->
+      <div class="login-container" id="login-page">
+        <div class="brand-section">
+          <div class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            Digital Benchers
+          </div>
+          <div class="cbse-badge">CBSE Aligned Curriculum</div>
+          <p class="tagline"><span style="color: rgb(255, 255, 255); font-size: 22px;">A Personalized Learning Platform</span></p>
+          <p class="sub-tagline">
+            Transforming education through AI-powered personalized learning experiences for every student, aligned with
+            CBSE standards.
+          </p>
+
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <div>AI-powered adaptive learning paths</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">
+                <i class="fas fa-certificate"></i>
+              </div>
+              <div>Earn certifications for strong topics</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div>Comprehensive performance analytics</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+              </div>
+              <div>Teacher-assigned content &amp; assessments</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-section">
+          <div class="login-header">
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your personalized CBSE-aligned learning platform</p>
+          </div>
+
+          <div class="user-type-selector">
+            <div class="user-type active" id="student-btn">Student</div>
+            <div class="user-type" id="school-btn">School</div>
+          </div>
+
+          <form id="login-form">
+            <div class="form-group class-select show" id="class-select">
+              <label for="class">Select CBSE Class</label>
+              <select id="class">
+                <option value="">Choose your class</option>
+                <option value="6">Class VI (CBSE)</option>
+                <option value="7">Class VII (CBSE)</option>
+                <option value="8">Class VIII (CBSE)</option>
+                <option value="9">Class IX (CBSE)</option>
+                <option value="10">Class X (CBSE Board)</option>
+                <option value="11">Class XI (CBSE)</option>
+                <option value="12">Class XII (CBSE Board)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input type="text" id="username" placeholder="Enter your username">
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" placeholder="Enter your password">
+            </div>
+
+            <button type="submit" class="btn">Login to Digital Benchers</button>
+            <p class="error-message" id="error-message">Invalid credentials! Please try again.</p>
+          </form>
+
+          <div style="margin-top: 20px; padding: 15px; background: #f0f8ff; border-radius: 10px; font-size: 14px">
+            <strong>Test Credentials:</strong><br>
+            <strong>Student:</strong> username: "student", password: "password"<br>
+            <strong>School:</strong> username: "school", password: "admin123"
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Application -->
+      <div class="app-container" id="app-container">
+        <div class="app-header">
+          <h1><i class="fas fa-graduation-cap"></i> Digital Benchers</h1>
+          <div class="user-info">
+            <div class="user-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <span id="user-display">Student, Class VI CBSE</span>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+          </div>
+        </div>
+
+        <div class="app-content">
+          <div class="sidebar">
+            <div class="nav-item active" data-module="home"><i class="fas fa-home"></i> Home</div>
+            <div class="nav-item" data-module="learning"><i class="fas fa-graduation-cap"></i> Learning</div>
+            <div class="nav-item" data-module="diagnosis"><i class="fas fa-stethoscope"></i> Diagnosis &amp; Remedial</div>
+            <div class="nav-item" data-module="dashboard"><i class="fas fa-chart-bar"></i> Performance Dashboard</div>
+            <div class="nav-item" data-module="certifications">
+              <i class="fas fa-certificate"></i> My Certifications
+            </div>
+          </div>
+
+          <div class="content-area" id="content-area">
+            <!-- Home Module -->
+            <div class="module-content" id="home-module">
+              <div class="module-header">
+                <h2><i class="fas fa-home"></i> Welcome to Digital Benchers</h2>
+                <p>Your personalized CBSE-aligned learning journey starts here - Better Results Guaranteed!</p>
+              </div>
+
+              <!-- Certification Banner -->
+              <div class="certification-banner">
+                <h3><i class="fas fa-trophy"></i> Congratulations! You've earned new certifications</h3>
+                <p>Keep up the excellent work in your strong subjects!</p>
+              </div>
+
+              <!-- Quick Stats Overview -->
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div class="stat-value">6h 45m</div>
+                  <div class="stat-label">Today's Study Time</div>
+                </div>
+
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-certificate"></i>
+                  </div>
+                  <div class="stat-value">8</div>
+                  <div class="stat-label">Certifications Earned</div>
+                </div>
+
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-target"></i>
+                  </div>
+                  <div class="stat-value">92%</div>
+                  <div class="stat-label">CBSE Curriculum Progress</div>
+                </div>
+
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-fire"></i>
+                  </div>
+                  <div class="stat-value">12</div>
+                  <div class="stat-label">Day Learning Streak</div>
+                </div>
+              </div>
+
+              <!-- Enhanced Performance Metrics -->
+              <div class="dashboard-section">
+                <h3><i class="fas fa-analytics"></i> Learning Analytics</h3>
+                <div class="performance-metrics">
+                  <div class="metric-card">
+                    <div class="metric-value">89%</div>
+                    <div class="metric-label">Average Score</div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-value">156</div>
+                    <div class="metric-label">Practice Tests Completed</div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-value">23</div>
+                    <div class="metric-label">Mock Tests Taken</div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-value">45h</div>
+                    <div class="metric-label">Total Study Time</div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-value">18</div>
+                    <div class="metric-label">Strong Topics</div>
+                  </div>
+                  <div class="metric-card">
+                    <div class="metric-value">3</div>
+                    <div class="metric-label">Needs Improvement</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="dashboard-section">
+                <h3><i class="fas fa-rocket"></i> Quick Actions</h3>
+                <div class="subjects-grid">
+                  <div class="subject-card" onclick="switchToModule('learning')">
+                    <div class="subject-icon">
+                      <i class="fas fa-play"></i>
+                    </div>
+                    <div class="subject-details">
+                      <h3>Continue Learning</h3>
+                      <p>Resume CBSE curriculum lessons</p>
+                    </div>
+                  </div>
+
+                  <div class="subject-card" onclick="switchToModule('diagnosis')">
+                    <div class="subject-icon">
+                      <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="subject-details">
+                      <h3>Practice Weak Topics</h3>
+                      <p>Strengthen problem areas</p>
+                    </div>
+                  </div>
+
+                  <div class="subject-card" onclick="switchToModule('dashboard')">
+                    <div class="subject-icon">
+                      <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="subject-details">
+                      <h3>View Detailed Analytics</h3>
+                      <p>Track comprehensive progress</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Learning Module -->
+            <div class="module-content" id="learning-module" style="display: none">
+              <div class="module-header">
+                <h2><i class="fas fa-graduation-cap"></i> CBSE Learning Center</h2>
+                <p>Select a CBSE subject to start your personalized learning</p>
+              </div>
+
+              <!-- Teacher Assigned Section -->
+              <div class="teacher-section">
+                <h4><i class="fas fa-chalkboard-teacher"></i> Teacher Assigned Content</h4>
+                <p>Complete assignments from your teachers for better results</p>
+                <div class="assigned-content">
+                  <div class="assigned-item">
+                    <i class="fas fa-video"></i>
+                    <h5>Assigned Videos</h5>
+                    <p>3 new videos</p>
+                  </div>
+                  <div class="assigned-item">
+                    <i class="fas fa-sticky-note"></i>
+                    <h5>Teacher Notes</h5>
+                    <p>5 new notes</p>
+                  </div>
+                  <div class="assigned-item">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h5>Practice Tests</h5>
+                    <p>2 pending</p>
+                  </div>
+                  <div class="assigned-item">
+                    <i class="fas fa-file-contract"></i>
+                    <h5>Mock Tests</h5>
+                    <p>1 scheduled</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subjects-grid">
+                <div class="subject-card" data-subject="math">
+                  <div class="subject-icon">
+                    <i class="fas fa-calculator"></i>
+                    <div class="cbse-tag">CBSE</div>
+                  </div>
+                  <div class="subject-details">
+                    <h3>Mathematics</h3>
+                    <p>Algebra, Geometry, Number Systems</p>
+                    <div class="chapters-count">16 Chapters</div>
+                  </div>
+                </div>
+
+                <div class="subject-card" data-subject="science">
+                  <div class="subject-icon">
+                    <i class="fas fa-flask"></i>
+                    <div class="cbse-tag">CBSE</div>
+                  </div>
+                  <div class="subject-details">
+                    <h3>Science</h3>
+                    <p>Physics, Chemistry, Biology</p>
+                    <div class="chapters-count">18 Chapters</div>
+                  </div>
+                </div>
+
+                <div class="subject-card" data-subject="english">
+                  <div class="subject-icon">
+                    <i class="fas fa-book"></i>
+                    <div class="cbse-tag">CBSE</div>
+                  </div>
+                  <div class="subject-details">
+                    <h3>English</h3>
+                    <p>Beehive, Moments, Grammar</p>
+                    <div class="chapters-count">12 Chapters</div>
+                  </div>
+                </div>
+
+                <div class="subject-card" data-subject="social">
+                  <div class="subject-icon">
+                    <i class="fas fa-globe"></i>
+                    <div class="cbse-tag">CBSE</div>
+                  </div>
+                  <div class="subject-details">
+                    <h3>Social Science</h3>
+                    <p>History, Geography, Civics, Economics</p>
+                    <div class="chapters-count">22 Chapters</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diagnosis Module -->
+            <div class="module-content" id="diagnosis-module" style="display: none">
+              <div class="module-header">
+                <h2><i class="fas fa-stethoscope"></i> Diagnosis &amp; Remedial Learning</h2>
+                <p>Identify and strengthen your weak areas with targeted practice</p>
+              </div>
+
+              <div class="diagnosis-cards">
+                <div class="diagnosis-card">
+                  <h3><i class="fas fa-exclamation-triangle"></i> Weak Topics</h3>
+                  <div class="topic-list-compact">
+                    <div class="topic-item-compact">
+                      <span>Quadratic Equations</span>
+                      <div class="topic-status weak"></div>
+                    </div>
+                    <div class="topic-item-compact">
+                      <span>Chemical Bonding</span>
+                      <div class="topic-status weak"></div>
+                    </div>
+                    <div class="topic-item-compact">
+                      <span>Grammar Rules</span>
+                      <div class="topic-status weak"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="diagnosis-card">
+                  <h3><i class="fas fa-check-circle"></i> Strong Topics</h3>
+                  <div class="topic-list-compact">
+                    <div class="topic-item-compact">
+                      <span>Linear Equations</span>
+                      <div class="topic-status strong"></div>
+                    </div>
+                    <div class="topic-item-compact">
+                      <span>Photosynthesis</span>
+                      <div class="topic-status strong"></div>
+                    </div>
+                    <div class="topic-item-compact">
+                      <span>Literature Analysis</span>
+                      <div class="topic-status strong"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="diagnosis-card">
+                  <h3><i class="fas fa-clock"></i> Recent Practice</h3>
+                  <div class="topic-list-compact">
+                    <div class="topic-item-compact">
+                      <span>Algebra Practice - 85%</span>
+                      <small>2 hours ago</small>
+                    </div>
+                    <div class="topic-item-compact">
+                      <span>Physics Quiz - 78%</span>
+                      <small>Yesterday</small>
+                    </div>
+                    <div class="topic-item-compact">
+                      <span>English Test - 92%</span>
+                      <small>2 days ago</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dashboard Module -->
+            <div class="module-content" id="dashboard-module" style="display: none">
+              <div class="module-header">
+                <h2><i class="fas fa-chart-bar"></i> Performance Dashboard</h2>
+                <p>Track your comprehensive learning progress and achievements</p>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                  </div>
+                  <div class="stat-value">87%</div>
+                  <div class="stat-label">Overall Performance</div>
+                </div>
+
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-book-open"></i>
+                  </div>
+                  <div class="stat-value">24</div>
+                  <div class="stat-label">Chapters Completed</div>
+                </div>
+
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                  </div>
+                  <div class="stat-value">12</div>
+                  <div class="stat-label">Achievements Unlocked</div>
+                </div>
+
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                  </div>
+                  <div class="stat-value">45</div>
+                  <div class="stat-label">Days Active</div>
+                </div>
+              </div>
+
+              <div class="dashboard-section">
+                <h3><i class="fas fa-chart-line"></i> Subject-wise Progress</h3>
+                <div class="progress-list">
+                  <div class="progress-item">
+                    <div class="progress-header">
+                      <span><strong>Mathematics</strong></span>
+                      <span>85%</span>
+                    </div>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-header">
+                      <span><strong>Science</strong></span>
+                      <span>78%</span>
+                    </div>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 78%"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-header">
+                      <span><strong>English</strong></span>
+                      <span>92%</span>
+                    </div>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 92%"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-header">
+                      <span><strong>Social Science</strong></span>
+                      <span>71%</span>
+                    </div>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 71%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Certifications Module -->
+            <div class="module-content" id="certifications-module" style="display: none">
+              <div class="module-header">
+                <h2><i class="fas fa-certificate"></i> My Certifications</h2>
+                <p>Earn digital certificates by mastering topics and maintaining high performance</p>
+              </div>
+
+              <div class="certification-list">
+                <div class="certification-card gold">
+                  <div class="cert-icon gold">
+                    <i class="fas fa-medal"></i>
+                  </div>
+                  <h4>Gold Certificate</h4>
+                  <p><strong>Linear Algebra Master</strong></p>
+                  <p>Achieved 95%+ in Linear Algebra topics</p>
+                  <small>Earned: March 15, 2024</small>
+                </div>
+
+                <div class="certification-card silver">
+                  <div class="cert-icon silver">
+                    <i class="fas fa-award"></i>
+                  </div>
+                  <h4>Silver Certificate</h4>
+                  <p><strong>Chemistry Fundamentals</strong></p>
+                  <p>Consistent performance in Chemistry basics</p>
+                  <small>Earned: March 10, 2024</small>
+                </div>
+
+                <div class="certification-card bronze">
+                  <div class="cert-icon bronze">
+                    <i class="fas fa-trophy"></i>
+                  </div>
+                  <h4>Bronze Certificate</h4>
+                  <p><strong>English Grammar</strong></p>
+                  <p>Good understanding of grammar rules</p>
+                  <small>Earned: March 5, 2024</small>
+                </div>
+
+                <div class="certification-card gold">
+                  <div class="cert-icon gold">
+                    <i class="fas fa-star"></i>
+                  </div>
+                  <h4>Gold Certificate</h4>
+                  <p><strong>Geometry Expert</strong></p>
+                  <p>Excellence in geometric problem solving</p>
+                  <small>Earned: February 28, 2024</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Global variables
+      let currentUserType = 'student';
+      let currentUser = null;
+      let currentModule = 'home';
+
+      // Test credentials
+      const credentials = {
+        student: { username: 'student', password: 'password' },
+        school: { username: 'school', password: 'admin123' },
+      };
+
+      // DOM elements
+      const loginPage = document.getElementById('login-page');
+      const appContainer = document.getElementById('app-container');
+      const loginForm = document.getElementById('login-form');
+      const studentBtn = document.getElementById('student-btn');
+      const schoolBtn = document.getElementById('school-btn');
+      const classSelect = document.getElementById('class-select');
+      const errorMessage = document.getElementById('error-message');
+      const userDisplay = document.getElementById('user-display');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      // Initialize the application
+      document.addEventListener('DOMContentLoaded', function () {
+        initializeEventListeners();
+      });
+
+      // Initialize all event listeners
+      function initializeEventListeners() {
+        // User type switching
+        studentBtn.addEventListener('click', () => switchUserType('student'));
+        schoolBtn.addEventListener('click', () => switchUserType('school'));
+
+        // Login form submission
+        loginForm.addEventListener('submit', handleLogin);
+
+        // Logout functionality
+        logoutBtn.addEventListener('click', handleLogout);
+
+        // Navigation items
+        document.querySelectorAll('.nav-item').forEach((item) => {
+          item.addEventListener('click', function () {
+            const module = this.getAttribute('data-module');
+            switchToModule(module);
+          });
+        });
+      }
+
+      // Switch between student and school user types
+      function switchUserType(type) {
+        currentUserType = type;
+
+        // Update active state
+        studentBtn.classList.toggle('active', type === 'student');
+        schoolBtn.classList.toggle('active', type === 'school');
+
+        // Show/hide class selection for students only
+        if (type === 'student') {
+          classSelect.classList.add('show');
+        } else {
+          classSelect.classList.remove('show');
+        }
+
+        // Clear error message
+        errorMessage.style.display = 'none';
+      }
+
+      // Handle login form submission
+      function handleLogin(e) {
+        e.preventDefault();
+
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const selectedClass = document.getElementById('class').value;
+
+        // Validate credentials
+        const validCredentials = credentials[currentUserType];
+
+        if (username === validCredentials.username && password === validCredentials.password) {
+          // Additional validation for student - must select class
+          if (currentUserType === 'student' && !selectedClass) {
+            showError('Please select your CBSE class');
+            return;
+          }
+
+          // Successful login
+          currentUser = {
+            type: currentUserType,
+            username: username,
+            class: selectedClass,
+          };
+
+          updateUserDisplay();
+          showMainApp();
+        } else {
+          showError('Invalid credentials! Please try again.');
+        }
+      }
+
+      // Show error message
+      function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.style.display = 'block';
+
+        // Hide error after 3 seconds
+        setTimeout(() => {
+          errorMessage.style.display = 'none';
+        }, 3000);
+      }
+
+      // Update user display in header
+      function updateUserDisplay() {
+        if (currentUser.type === 'student') {
+          const className =
+            document.querySelector(`option[value="${currentUser.class}"]`)?.textContent || 'Class VI CBSE';
+          userDisplay.textContent = `Student, ${className}`;
+        } else {
+          userDisplay.textContent = 'School Administrator';
+        }
+      }
+
+      // Show main application and hide login
+      function showMainApp() {
+        loginPage.style.display = 'none';
+        appContainer.style.display = 'block';
+        switchToModule('home'); // Default to home module
+      }
+
+      // Handle logout
+      function handleLogout() {
+        currentUser = null;
+        appContainer.style.display = 'none';
+        loginPage.style.display = 'flex';
+
+        // Reset form
+        loginForm.reset();
+        errorMessage.style.display = 'none';
+
+        // Reset to student type
+        switchUserType('student');
+      }
+
+      // Switch between different modules
+      function switchToModule(moduleName) {
+        if (currentModule === moduleName) return;
+
+        // Hide current module
+        const currentModuleElement = document.getElementById(`${currentModule}-module`);
+        if (currentModuleElement) {
+          currentModuleElement.style.display = 'none';
+        }
+
+        // Show new module
+        const newModuleElement = document.getElementById(`${moduleName}-module`);
+        if (newModuleElement) {
+          newModuleElement.style.display = 'block';
+        }
+
+        // Update navigation active state
+        document.querySelectorAll('.nav-item').forEach((item) => {
+          item.classList.remove('active');
+        });
+
+        const activeNavItem = document.querySelector(`[data-module="${moduleName}"]`);
+        if (activeNavItem) {
+          activeNavItem.classList.add('active');
+        }
+
+        currentModule = moduleName;
+      }
+
+      // Make switchToModule globally available for onclick handlers
+      window.switchToModule = switchToModule;
+
+      // Add some interactive functionality for subject cards
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('.subject-card')) {
+          const subjectCard = e.target.closest('.subject-card');
+          const subject = subjectCard.getAttribute('data-subject');
+
+          if (subject) {
+            // You can expand this to show detailed subject content
+            console.log(`Opening ${subject} subject`);
+            // For now, just add a visual feedback
+            subjectCard.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              subjectCard.style.transform = '';
+            }, 150);
+          }
+        }
+      });
+
+      // Add functionality for assigned items
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('.assigned-item')) {
+          const assignedItem = e.target.closest('.assigned-item');
+          const itemType = assignedItem.querySelector('h5').textContent;
+
+          // Visual feedback
+          assignedItem.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            assignedItem.style.transform = '';
+          }, 150);
+
+          console.log(`Opening ${itemType}`);
+        }
+      });
+
+      // Add functionality for metric cards
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('.metric-card') || e.target.closest('.stat-card')) {
+          const card = e.target.closest('.metric-card') || e.target.closest('.stat-card');
+
+          // Visual feedback
+          card.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            card.style.transform = '';
+          }, 150);
+        }
+      });
+
+      // Simulate progress bar animations when dashboard loads
+      function animateProgressBars() {
+        const progressFills = document.querySelectorAll('.progress-fill');
+        progressFills.forEach((fill) => {
+          const width = fill.style.width;
+          fill.style.width = '0%';
+          setTimeout(() => {
+            fill.style.width = width;
+          }, 100);
+        });
+      }
+
+      // Call progress animation when switching to dashboard
+      const originalSwitchToModule = switchToModule;
+      switchToModule = function (moduleName) {
+        originalSwitchToModule(moduleName);
+        if (moduleName === 'dashboard' || moduleName === 'home') {
+          setTimeout(animateProgressBars, 200);
+        }
+      };
+
+      // Add keyboard shortcuts
+      document.addEventListener('keydown', function (e) {
+        // Alt + L for logout (when logged in)
+        if (e.altKey && e.key === 'l' && currentUser) {
+          e.preventDefault();
+          handleLogout();
+        }
+
+        // Alt + H for home (when logged in)
+        if (e.altKey && e.key === 'h' && currentUser) {
+          e.preventDefault();
+          switchToModule('home');
+        }
+      });
+
+      // Add some dynamic content updates
+      setInterval(function () {
+        if (currentUser) {
+          // Update study time occasionally (simulate real-time)
+          const studyTimeElement = document.querySelector('.stat-value');
+          if (studyTimeElement && studyTimeElement.textContent.includes('h')) {
+            // This is just for demo - in real app this would come from backend
+            const minutes = Math.floor(Math.random() * 60);
+            const hours = 6 + Math.floor(minutes / 60);
+            studyTimeElement.textContent = `${hours}h ${minutes % 60}m`;
+          }
+        }
+      }, 30000); // Update every 30 seconds
+    </script>
+  
+
+</body></html>
